@@ -1,0 +1,80 @@
+[h1]Gazelle, a flying saucer shuttle[/h1]
+
+Exciting! Amazing! Incredible! Außergewöhnlich! Überwältigend! Fantastisch!
+
+[h2]Features![/h2]
+
+The Gazelle is a shuttle design inspired by the 1960s German pulp space opera series "Perry Rhodan".
+
+[h3]Stats![/h3]
+
+[table]
+[th]Cargo capacity[/th]
+[td]3 Tons[/td]
+[/tr]
+[tr]
+[th]Fuel capacity[/td]
+[td]1 m³ Chemfuel[/td]
+[/tr]
+[tr]
+[th]Fuel efficiency[/td]
+[td]5 l/km[/td]
+[/tr]
+[tr]
+[th]Launch distance[/td]
+[td]90 km[/td]
+[/tr]
+[tr]
+[th]Maximum range[/td]
+[td]200 km[/td]
+[/tr]
+[/table]
+
+[h2]Costs![/h2]
+
+[table]
+[th]Count[/th]
+[th]Name[/th]
+[/tr]
+[tr]
+[td]1 200[/td]
+[td]Steel[/td]
+[/tr]
+[tr]
+[th]200[/td]
+[td]Plasteel[/td]
+[/tr]
+[tr]
+[th]20[/td]
+[td]Component[/td]
+[/tr]
+[tr]
+[td]50[/td]
+[td]Gravlite panel[/th]
+[/tr]
+[tr]
+[td]6[/td]
+[td]Advanced component[/th]
+[/tr]
+[tr]
+[td]1[/td]
+[td]Shuttle Engine[/th]
+[/tr]
+[/table]
+
+[h2]Lore![/h2]
+
+Heroes of the Perry Rhodan series used such flying discs for spying and carrying out covert missions. Secrecy was paramount. Earth was hidden, its location a secret. A juicy target for conquest or destruction. The term 'Dark Forest' would be coined sixty years later, but it would have fit just nicely.
+
+This shuttle is a successor to the Arkonid Leka-Disc transporter and is based on stolen alien technology. Redesigned to be manufactable with resources available to humans. Owing its existence to aid of alien defector and a friend of humanity, Crest.
+
+The Gazelle class of ships served as a scout ship in the early days of the Solar Empire. Eventually evolved into the Space Jet used by successor state, Terra.
+
+[url=https://github.com/zwei2stein/gazelle-mod/]Source Code[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3651274426]My Other Mods[/url]
+
+[hr][/hr]
+
+[h2]Thanks[/h2]
+
+Many thanks to the RimWorld Modding Discord for their help.

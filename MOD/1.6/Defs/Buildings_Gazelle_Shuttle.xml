@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <ThingDef ParentName="BuildingBase">
+        <defName>PR_Gazelle_Shuttle</defName>
+        <label>Gazelle Flying Saucer</label>
+        <description>Gazelle shuttle is a spiritual successor of Arkonid Leka-Disc transporter. Gazelle was used in early days of Solar Empire as scout ship.\n\nEquipped with jump drive and action radius of 500LY althou jump drive is inoperable in rimworld space due to interference of an archotech mind.\n\nRegardless of that, Gazelle is a workhorse shuttle.</description>
+        <thingClass>Building_PassengerShuttle</thingClass>
+        <preventDroppingThingsOn>true</preventDroppingThingsOn>
+        <altitudeLayer>Building</altitudeLayer>
+        <pathCost>50</pathCost>
+        <blockWind>true</blockWind>
+        <passability>PassThroughOnly</passability>
+        <fillPercent>0.9</fillPercent>
+        <size>(7,7)</size>
+        <drawHighlight>true</drawHighlight>
+        <highlightColor>(0.56, 0.62, 0.9)</highlightColor>
+        <uiIconScale>1</uiIconScale>
+        <graphicData>
+            <texPath>Things/Building/PR/Gazelle/Gazelle_Shuttle</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>CutoutComplex</shaderType>
+            <drawSize>(7,7)</drawSize>
+            <drawRotated>false</drawRotated>
+            <shadowData>
+                <volume>(5.5, 0.5, 2.5)</volume>
+                <offset>(0, 0, 0)</offset>
+            </shadowData>
+        </graphicData>
+        <uiIconPath>Things/Building/PR/Gazelle/Gazelle_Shuttle_UI</uiIconPath>
+        <statBases>
+            <MaxHitPoints>960</MaxHitPoints>
+            <Flammability>0.5</Flammability>
+            <WorkToBuild>40000</WorkToBuild>
+            <Mass>675</Mass>
+            <Comfort>0.8</Comfort>
+        </statBases>
+        <tickerType>Normal</tickerType>
+        <designationCategory>Odyssey</designationCategory>
+        <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+        <costList>
+            <Steel>1200</Steel>
+            <Plasteel>200</Plasteel>
+            <ComponentIndustrial>20</ComponentIndustrial>
+            <GravlitePanel>50</GravlitePanel>
+            <ComponentSpacer>6</ComponentSpacer>
+            <ShuttleEngine>1</ShuttleEngine>
+        </costList>
+        <canOverlapZones>true</canOverlapZones>
+        <killedLeavings>
+            <Steel>50</Steel>
+            <Plasteel>20</Plasteel>
+            <ChunkSlagSteel>4</ChunkSlagSteel>
+            <GravlitePanel>10</GravlitePanel>
+            <ComponentIndustrial>3</ComponentIndustrial>
+        </killedLeavings>
+        <rotatable>true</rotatable>
+        <hasInteractionCell>true</hasInteractionCell>
+        <interactionCellOffset>(0, 0, 4)</interactionCellOffset>
+        <defaultPlacingRot>North</defaultPlacingRot>
+        <selectable>true</selectable>
+        <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+        <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+        <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+        <drawerType>RealtimeOnly</drawerType>
+        <repairEffect>ConstructMetal</repairEffect>
+        <forceDebugSpawnable>true</forceDebugSpawnable>
+        <building>
+            <claimable>false</claimable>
+            <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+            <paintable>true</paintable>
+            <isInert>true</isInert>
+            <forcedCostLeavings>
+                <li MayRequire="Ludeon.RimWorld.Odyssey">ShuttleEngine</li>
+            </forcedCostLeavings>
+        </building>
+        <inspectorTabs>
+            <li>ITab_ContentsTransporter</li>
+        </inspectorTabs>
+        <researchPrerequisites>
+            <li>Shuttles</li>
+        </researchPrerequisites>
+        <comps>
+            <li Class="CompProperties_Shuttle">
+                <shipDef>Ship_Gazelle_Shuttle</shipDef>
+            </li>
+            <li Class="CompProperties_Launchable">
+                <fuelPerTile>5</fuelPerTile>
+                <minFuelCost>60</minFuelCost>
+                <skyfallerLeaving>PR_Gazelle_Shuttle_Leaving</skyfallerLeaving>
+                <worldObjectDef>PR_Gazelle_Shuttle</worldObjectDef>
+                <cooldownTicks>3750</cooldownTicks>
+                <!-- 1.5 hours -->
+                <fixedLaunchDistanceMax>90</fixedLaunchDistanceMax>
+                <cooldownEndedMessage>{0} is ready to launch again.</cooldownEndedMessage>
+            </li>
+            <li Class="CompProperties_Transporter">
+                <massCapacity>3000</massCapacity>
+                <max1PerGroup>true</max1PerGroup>
+                <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+                <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>
+                <pawnExitSound>Shuttle_PawnExit</pawnExitSound>
+                <showMassInInspectString>true</showMassInInspectString>
+            </li>
+            <li Class="CompProperties_Refuelable">
+                <fuelCapacity>1000</fuelCapacity>
+                <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+                <initialConfigurableTargetFuelLevel>1000</initialConfigurableTargetFuelLevel>
+                <fuelFilter>
+                    <thingDefs>
+                        <li>Chemfuel</li>
+                    </thingDefs>
+                </fuelFilter>
+                <fuelLabel>Chemfuel</fuelLabel>
+                <fuelGizmoLabel>Chemfuel</fuelGizmoLabel>
+                <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+                <autoRefuelPercent>1</autoRefuelPercent>
+                <showFuelGizmo>true</showFuelGizmo>
+                <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+                <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+                <canEjectFuel>true</canEjectFuel>
+            </li>
+            <li Class="CompProperties_AmbientSound">
+                <sound>ShuttleIdle_Ambience</sound>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_NotUnderRoof</li>
+        </placeWorkers>
+    </ThingDef>
+
+    <TransportShipDef>
+        <defName>Ship_Gazelle_Shuttle</defName>
+        <label>Gazelle Shuttle</label>
+        <shipThing>PR_Gazelle_Shuttle</shipThing>
+        <arrivingSkyfaller>PR_Gazelle_Shuttle_Incoming</arrivingSkyfaller>
+        <leavingSkyfaller>PR_Gazelle_Shuttle_Leaving</leavingSkyfaller>
+        <worldObject>PR_Gazelle_Shuttle</worldObject>
+        <playerShuttle>true</playerShuttle>
+    </TransportShipDef>
+
+    <WorldObjectDef ParentName="ShuttleWorldObjectBase">
+        <defName>PR_Gazelle_Shuttle</defName>
+        <label>Gazelle Shuttle</label>
+        <description>A Gazelle shuttle in flight.</description>
+        <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
+        <expandingIconDrawSize>1</expandingIconDrawSize>
+    </WorldObjectDef>
+
+</Defs>
