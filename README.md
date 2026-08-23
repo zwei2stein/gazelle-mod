@@ -1,9 +1,17 @@
 
 # Gazelle, a flying saucer shuttle
 
-Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=TODO>
+Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=3788526289>
 
 ## Quick about
+
+### Infographic
+
+[Infographics as separate page](/Publishing/features.html)
+
+![](/Publishing/tech.png)
+
+### Steam mod page info
 
 [Steam blurb text is in this repo](/Publishing/steam.txt)
 
