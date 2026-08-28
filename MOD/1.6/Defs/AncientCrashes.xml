@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    
+    <ThingDef ParentName="BuildingBase">
+        <defName>PR_Gazelle_AncientCrashedFlyingSaucerChunk</defName>
+        <label>ancient crashed flying saucer</label>
+        <description>An ancient, broken and vandalized shuttle of flying saucer design. Nearly every useful component was looted long ago.</description>
+        <rotatable>false</rotatable>
+        <graphicData>
+            <texPath>Things/Building/PR/Gazelle/AncientCrashedFlyingSaucerChunk</texPath>
+            <graphicClass>Graphic_Random</graphicClass>
+            <drawSize>(7,7)</drawSize>
+            <shadowData>
+                <volume>(0.6, 0.65, 0.6)</volume>
+            </shadowData>
+        </graphicData>
+        <size>(7,7)</size>
+        <fillPercent>0.5</fillPercent>
+        <altitudeLayer>Building</altitudeLayer>
+        <statBases>
+            <MaxHitPoints>500</MaxHitPoints>
+            <WorkToBuild>200</WorkToBuild>
+        </statBases>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <building>
+            <claimable>false</claimable>
+            <alwaysDeconstructible>true</alwaysDeconstructible>
+            <canLandGravshipOn>true</canLandGravshipOn>
+            <isInert>true</isInert>
+        </building>
+        <killedLeavings>
+            <Steel>10</Steel>
+            <Plasteel>5</Plasteel>
+            <ChunkSlagSteel>4</ChunkSlagSteel>
+            <GravlitePanel>5</GravlitePanel>
+            <ComponentIndustrial>1</ComponentIndustrial>
+            <li MayRequire="Ludeon.RimWorld.Odyssey">ShuttleEngine</li>
+            <li MayRequire="Romyashi.AncientJunkLoot">Romy_AncientPowerCell</li> 
+        </killedLeavings>
+    </ThingDef>
+
+    <GenStepDef>
+        <order>960</order>
+        <defName>PR_Gazelle_AncientJunkClusters</defName>
+
+        <genStep Class="GenStep_ScatterThings">
+            <thingDef>PR_Gazelle_AncientCrashedFlyingSaucerChunk</thingDef>
+
+            <countPer10kCellsRange>3~6</countPer10kCellsRange>
+            <minSpacing>40</minSpacing>
+
+            <allowInWaterBiome>false</allowInWaterBiome>
+            <spotMustBeStandable>true</spotMustBeStandable>
+            <allowRoofed>true</allowRoofed>
+
+            <validators>
+                <li Class="ScattererValidator_Buildable">
+                    <radius>3</radius>
+                    <affordance>Heavy</affordance>
+                </li>
+            </validators>
+        </genStep>
+    </GenStepDef>
+
+
+</Defs>

@@ -6,6 +6,8 @@ Exciting! Amazing! Incredible! Außergewöhnlich! Überwältigend! Fantastisch!
 
 The Gazelle is a shuttle design inspired by the 1960s German pulp space opera series "Perry Rhodan".
 
+Player might also find ancient crashed flying saucers.
+
 [img=https://i.imgur.com/1CSzEz5.png]
 
 [h3]Stats![/h3]
@@ -65,6 +67,12 @@ The Gazelle is a shuttle design inspired by the 1960s German pulp space opera se
         [td]Shuttle Engine[/td]
     [/tr]
 [/table]
+
+[h2]Mod compatibility[/h2]
+
+[list]
+    [*]Ancient Junk Loot - loot at Ancient crashed flying saucer
+[/list]
 
 [h2]Lore![/h2]
 
