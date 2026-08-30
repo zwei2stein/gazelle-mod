@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    
+
     <ThingDef ParentName="BuildingBase">
         <defName>PR_Gazelle_AncientCrashedFlyingSaucerChunk</defName>
         <label>ancient crashed flying saucer</label>
@@ -25,7 +25,7 @@
         <pathCost>50</pathCost>
         <building>
             <claimable>false</claimable>
-            <alwaysDeconstructible>true</alwaysDeconstructible>
+            <alwaysDeconstructible>false</alwaysDeconstructible>
             <canLandGravshipOn>true</canLandGravshipOn>
             <isInert>true</isInert>
         </building>
@@ -35,19 +35,22 @@
             <ChunkSlagSteel>4</ChunkSlagSteel>
             <GravlitePanel>5</GravlitePanel>
             <ComponentIndustrial>1</ComponentIndustrial>
-            <li MayRequire="Ludeon.RimWorld.Odyssey">ShuttleEngine</li>
-            <li MayRequire="Romyashi.AncientJunkLoot">Romy_AncientPowerCell</li> 
+            <ShuttleEngine>1</ShuttleEngine>
+            <li MayRequire="Romyashi.AncientJunkLoot">
+                <thingDef>Romy_AncientPowerCell</thingDef>
+                <count>2</count>
+            </li>
         </killedLeavings>
     </ThingDef>
 
     <GenStepDef>
-        <order>960</order>
+        <order>961</order>
         <defName>PR_Gazelle_AncientJunkClusters</defName>
 
         <genStep Class="GenStep_ScatterThings">
             <thingDef>PR_Gazelle_AncientCrashedFlyingSaucerChunk</thingDef>
 
-            <countPer10kCellsRange>3~6</countPer10kCellsRange>
+            <countPer10kCellsRange>0.25~0.75</countPer10kCellsRange>
             <minSpacing>40</minSpacing>
 
             <allowInWaterBiome>false</allowInWaterBiome>

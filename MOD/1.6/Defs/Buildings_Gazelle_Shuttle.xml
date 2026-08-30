@@ -4,7 +4,7 @@
     <ThingDef ParentName="BuildingBase">
         <defName>PR_Gazelle_Shuttle</defName>
         <label>Gazelle Flying Saucer</label>
-        <description>Gazelle shuttle is a spiritual successor of Arkonid Leka-Disc transporter. Gazelle was used in early days of Solar Empire as scout ship.\n\nEquipped with jump drive and action radius of 500LY althou jump drive is inoperable in rimworld space due to interference of an archotech mind.\n\nRegardless of that, Gazelle is a workhorse shuttle.</description>
+        <description>Gazelle shuttle is a spiritual successor of Arkonid Leka-Disc transporter. Gazelle was used in early days of Solar Empire as scout ship.\n\nEquipped with jump drive and action radius of 500LY although jump drive is inoperable in rimworld space due to interference of an archotech mind.\n\nRegardless of that, Gazelle is a workhorse shuttle.</description>
         <thingClass>Building_PassengerShuttle</thingClass>
         <preventDroppingThingsOn>true</preventDroppingThingsOn>
         <altitudeLayer>Building</altitudeLayer>
@@ -71,7 +71,7 @@
             <paintable>true</paintable>
             <isInert>true</isInert>
             <forcedCostLeavings>
-                <li MayRequire="Ludeon.RimWorld.Odyssey">ShuttleEngine</li>
+                <li>ShuttleEngine</li>
             </forcedCostLeavings>
         </building>
         <inspectorTabs>
