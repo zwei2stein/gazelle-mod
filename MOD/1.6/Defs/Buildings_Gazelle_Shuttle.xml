@@ -139,7 +139,7 @@
 
     <TransportShipDef>
         <defName>Ship_Gazelle_Shuttle</defName>
-        <label>Gazelle Shuttle</label>
+        <label>Gazelle Flying Saucer</label>
         <shipThing>PR_Gazelle_Shuttle</shipThing>
         <arrivingSkyfaller>PR_Gazelle_Shuttle_Incoming</arrivingSkyfaller>
         <leavingSkyfaller>PR_Gazelle_Shuttle_Leaving</leavingSkyfaller>
@@ -149,8 +149,8 @@
 
     <WorldObjectDef ParentName="ShuttleWorldObjectBase">
         <defName>PR_Gazelle_Shuttle</defName>
-        <label>Gazelle Shuttle</label>
-        <description>A Gazelle shuttle in flight.</description>
+        <label>Gazelle Flying Saucer</label>
+        <description>A Gazelle flying saucer in flight.</description>
         <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
         <expandingIconDrawSize>1</expandingIconDrawSize>
     </WorldObjectDef>

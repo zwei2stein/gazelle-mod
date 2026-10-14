@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gazelle — Features</title>
+
+    <style>
+        
+        :root {
+            --paper: #e4dfcf;
+            --paper-light: #eee9d8;
+            --paper-dark: #c9c3b0;
+
+            --ink: #252a2b;
+            --ink-soft: #505657;
+            --ink-faint: #777a76;
+
+            --turquoise: #3f7778;
+            --turquoise-dark: #285758;
+            --orange: #c56d3d;
+            --orange-dark: #93482c;
+
+            --metal: #8b9290;
+            --line: #4d5555;
+            --line-light: #9b9c91;
+
+            --shadow: rgba(35, 37, 35, .28);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 950px;
+            min-width: 950px;
+
+            background:
+                    radial-gradient(
+                            ellipse at center,
+                            #4a4b47 0%,
+                            #292c2b 100%
+                    );
+
+            color: var(--ink);
+
+            font-family:
+                    "Trebuchet MS",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+        }
+
+        body {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .page {
+            position: relative;
+
+            width: 950px;
+            min-height: 650px;
+
+            padding: 30px 30px 28px;
+
+            overflow: hidden;
+
+            background:
+                /* subtle paper grain simulation */
+                    radial-gradient(
+                            circle at 20% 30%,
+                            rgba(255,255,255,.16) 0 1px,
+                            transparent 1.5px
+                    ),
+                    radial-gradient(
+                            circle at 70% 65%,
+                            rgba(0,0,0,.045) 0 1px,
+                            transparent 1.5px
+                    ),
+                    linear-gradient(
+                            90deg,
+                            rgba(255,255,255,.08),
+                            transparent 35%,
+                            rgba(0,0,0,.04)
+                    ),
+                    var(--paper);
+
+            background-size:
+                    17px 17px,
+                    23px 23px,
+                    100% 100%,
+                    auto;
+
+            box-shadow:
+                    0 9px 25px var(--shadow);
+
+            border:
+                    1px solid #8d897c;
+        }
+
+        /* =========================================================
+           DECORATIVE SPACE-AGE FRAME
+           ========================================================= */
+
+        .page::before {
+            content: "";
+
+            position: absolute;
+            inset: 12px;
+
+            border:
+                    1px solid rgba(43, 52, 52, .55);
+
+            pointer-events: none;
+        }
+
+        .page::after {
+            content: "";
+
+            position: absolute;
+
+            width: 190px;
+            height: 190px;
+
+            right: -66px;
+            top: -67px;
+
+            border:
+                    1px solid rgba(63,119,120,.30);
+
+            border-radius: 50%;
+
+            box-shadow:
+                    0 0 0 14px rgba(63,119,120,.07),
+                    0 0 0 30px rgba(63,119,120,.05);
+
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           SECTION
+           ========================================================= */
+
+        .section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin: 0 0 13px;
+            padding: 0 2px 8px;
+
+            border-bottom:
+                    2px solid var(--ink);
+        }
+
+        .section-title::after {
+            content: "";
+
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+
+            width: 105px;
+            height: 3px;
+
+            background: var(--orange);
+        }
+
+        .section-title h2 {
+            margin: 0;
+
+            color: var(--ink);
+
+            font-family:
+                    Georgia,
+                    "Times New Roman",
+                    serif;
+
+            font-size: 25px;
+            line-height: 1;
+
+            letter-spacing: .5px;
+
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            padding-top: 2px;
+
+            color: var(--turquoise-dark);
+
+            font-family:
+                    "Arial Narrow",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           MAIN FEATURE TABLE
+           ========================================================= */
+
+        .feature-table {
+            position: relative;
+
+            width: 100%;
+
+            border-collapse: collapse;
+            table-layout: fixed;
+
+            border:
+                    2px solid var(--ink);
+
+            background: var(--paper-light);
+
+            box-shadow:
+                    5px 5px 0 rgba(37,42,43,.12);
+        }
+
+        .feature-table col.graphic {
+            width: 46%;
+        }
+
+        .feature-table col.description {
+            width: 24%;
+        }
+
+        .feature-table col.cost {
+            width: 30%;
+        }
+
+        .feature-table thead th {
+            position: relative;
+
+            padding: 8px 12px;
+
+            background:
+                    repeating-linear-gradient(
+                            -45deg,
+                            var(--turquoise-dark) 0,
+                            var(--turquoise-dark) 5px,
+                            var(--turquoise) 5px,
+                            var(--turquoise) 7px
+                    );
+
+            color: #f0ead8;
+
+            border-right:
+                    1px solid rgba(238,234,216,.35);
+
+            font-family:
+                    "Arial Narrow",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 10px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+            text-align: left;
+
+            text-transform: uppercase;
+        }
+
+        .feature-table thead th.graphic-header {
+            color: transparent;
+        }
+
+        .feature-table thead th:last-child {
+            border-right: 0;
+        }
+
+        .feature-table tbody td {
+            padding: 17px 16px;
+
+            vertical-align: top;
+
+            border-top:
+                    1px solid var(--line-light);
+
+            border-right:
+                    1px solid var(--line-light);
+        }
+
+        .feature-table tbody td:last-child {
+            border-right: 0;
+        }
+
+        .feature-table tbody tr:nth-child(odd) td {
+            background:
+                    linear-gradient(
+                            90deg,
+                            rgba(255,255,255,.22),
+                            transparent
+                    ),
+                    var(--paper-light);
+        }
+
+        .feature-table tbody tr:nth-child(even) td {
+            background: var(--paper);
+        }
+
+        /* =========================================================
+           RETRO TECHNICAL GRAPHIC AREA
+           ========================================================= */
+
+        .graphic-cell {
+            text-align: center;
+            vertical-align: middle !important;
+            
+        }
+
+        .graphic-frame {
+            position: relative;
+
+            width: 310px;
+            height: 310px;
+
+            margin: 0 auto 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            border:
+                    1px solid var(--line);
+
+            background:
+                    radial-gradient(
+                            circle at center,
+                            rgba(63,119,120,.12) 0,
+                            rgba(63,119,120,.03) 42%,
+                            transparent 43%
+                    ),
+                    var(--paper);
+
+
+            box-shadow:
+                    inset 0 0 0 5px rgba(37,42,43,.04);
+        }
+
+        
+           .gazelle-art {
+               position: relative;
+               z-index: 2;
+               width: 300px;
+               height: 300px;
+               object-fit: contain;
+           }
+
+        .graphic-label {
+            color: var(--ink-faint);
+
+            font-family:
+                    "Arial Narrow",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 9px;
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+        /* small technical registration marks */
+
+        .tech-mark {
+            position: absolute;
+
+            color: var(--orange-dark);
+
+            font-family:
+                    "Courier New",
+                    monospace;
+
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .tech-mark.top {
+            top: 7px;
+            left: 9px;
+        }
+
+        .tech-mark.bottom {
+            bottom: 7px;
+            right: 9px;
+        }
+        
+
+        .object-type {
+            display: inline-block;
+
+            margin-left: 6px;
+            padding: 2px 6px;
+
+            background: var(--orange);
+
+            color: #f4ead9;
+
+            font-size: 8px;
+            font-weight: 900;
+
+            letter-spacing: 1.2px;
+
+            vertical-align: 3px;
+
+            text-transform: uppercase;
+        }
+
+        .description {
+            margin: 0;
+
+            color: var(--ink-soft);
+
+            font-size: 13px;
+        }
+
+        .description p {
+            margin: 0 0 10px;
+        }
+
+        .description p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 900;
+        }
+
+        .note {
+            margin-top: 13px;
+            padding: 8px 10px;
+
+            border-left:
+                    4px solid var(--orange);
+
+            background:
+                    rgba(197,109,61,.08);
+
+            color: var(--ink-soft);
+
+            font-size: 11px;
+        }
+
+        /* =========================================================
+           COST PANEL
+           ========================================================= */
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cost-table td {
+            padding: 4px 0;
+
+            border: 0;
+
+            color: var(--ink-soft);
+
+            font-family:
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 11px;
+        }
+
+        .cost-table .amount {
+            width: 48px;
+
+            padding-right: 9px;
+
+            color: var(--ink);
+
+            font-family:
+                    "Courier New",
+                    monospace;
+
+            font-size: 11px;
+            font-weight: 900;
+
+            text-align: right;
+
+            white-space: nowrap;
+        }
+
+        .cost-table .material {
+            color: var(--ink-soft);
+        }
+
+        .cost-table .icon {
+            width: 24px;
+            text-align: right;
+        }
+
+        .material-icon {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 21px;
+            height: 21px;
+        }
+
+        .material-icon img {
+            width: 21px;
+            height: 21px;
+        }
+
+        .cost-note {
+            margin-top: 11px;
+            padding-top: 8px;
+
+            border-top:
+                    1px solid var(--line-light);
+
+            color: var(--ink-faint);
+
+            font-size: 10px;
+        }
+
+        .cost-note strong {
+            color: var(--orange-dark);
+        }
+
+        /* =========================================================
+           FLIGHT PROFILE
+           ========================================================= */
+
+        .flight-profile {
+            margin-top: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+
+            border:
+                    2px solid var(--ink);
+        }
+
+        .stat-card {
+            position: relative;
+
+            min-height: 82px;
+
+            padding: 12px 13px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            rgba(255,255,255,.16),
+                            transparent
+                    ),
+                    var(--paper-light);
+
+            border-right:
+                    1px solid var(--line-light);
+        }
+
+        .stat-card:nth-child(even) {
+            background:
+                    linear-gradient(
+                            135deg,
+                            rgba(63,119,120,.07),
+                            transparent
+                    ),
+                    var(--paper);
+        }
+
+        .stat-card:last-child {
+            border-right: 0;
+        }
+
+        /* orange index stripe */
+
+        .stat-card::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 4px;
+            height: 100%;
+
+            background: var(--orange);
+        }
+
+        .stat-label {
+            color: var(--turquoise-dark);
+
+            font-family:
+                    "Arial Narrow",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 9px;
+            font-weight: 900;
+
+            letter-spacing: 1.6px;
+
+            text-transform: uppercase;
+        }
+
+        .stat-number {
+            margin-top: 5px;
+
+            color: var(--ink);
+
+            font-family:
+                    Georgia,
+                    "Times New Roman",
+                    serif;
+
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .stat-unit {
+            color: var(--orange-dark);
+
+            font-family:
+                    "Trebuchet MS",
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+
+        .footer strong {
+            color: var(--turquoise-dark);
+        }
+
+        /* =========================================================
+           PRINT / SCREENSHOT
+           ========================================================= */
+
+        @media print {
+            html,
+            body {
+                background: var(--paper);
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- =====================================================
+         MAIN FEATURE
+         ===================================================== -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Gazelle</h2>
+            <span>✦ Shuttle</span>
+        </div>
+
+        <table class="feature-table"
+               aria-label="Gazelle shuttle">
+
+            <colgroup>
+                <col class="graphic">
+                <col class="description">
+                <col class="cost">
+            </colgroup>
+
+            <thead>
+            <tr>
+
+                <th class="graphic-header"
+                    aria-hidden="true">
+                    Graphic
+                </th>
+
+                <th>
+                    Description
+                </th>
+
+                <th>
+                    Construction Cost
+                </th>
+
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr>
+
+                <!-- =================================================
+                     GRAPHIC
+                     ================================================= -->
+
+                <td class="graphic-cell">
+
+                    <div class="graphic-frame">
+
+                        <div class="tech-mark top">
+                            ✦
+                        </div>
+
+                        <img class="gazelle-art"
+                             src="assets/wireframe.png"
+                             alt="Gazelle shuttle">
+                        
+                        <div class="tech-mark bottom">
+                            SHUTTLE
+                        </div>
+
+                    </div>
+
+                    <div class="graphic-label">
+                        Gazelle
+                    </div>
+
+                </td>
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                     ================================================= -->
+
+                <td>
+
+                    <div class="description">
+
+                        <p>
+                            A flying-disc shuttle inspired by the
+                            <strong>1960s German Perry Rhodan</strong>
+                            space opera series.
+                        </p>
+
+                        <p>
+                            Gazelles served as
+                            <strong>scout ships of the early Solar
+                                Empire</strong>, eventually evolving
+                            into the Space Jet used by its successor,
+                            Terra.
+                        </p>
+
+                    </div>
+
+                    <div class="note">
+                        <strong>Mission profile:</strong>
+                        scouting, covert operations and cargo
+                        transport beyond the colony perimeter.
+                        
+                    </div>
+
+                </td>
+
+
+                <!-- =================================================
+                     COST
+                     ================================================= -->
+
+                <td>
+
+                    <table class="cost-table"
+                           aria-label="Gazelle construction costs">
+
+                        <tr>
+                            <td class="amount">1,200</td>
+                            <td class="material">Steel</td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/Steel_c.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="amount">200</td>
+                            <td class="material">Plasteel</td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/Plasteel_c.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="amount">20</td>
+                            <td class="material">Components</td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/Component.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="amount">50</td>
+                            <td class="material">
+                                Gravlite panels
+                            </td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/GravlitePanels_c.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="amount">6</td>
+                            <td class="material">
+                                Advanced components
+                            </td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/Advanced_component.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="amount">1</td>
+                            <td class="material">
+                                Shuttle Engine
+                            </td>
+                            <td class="icon">
+                                    <span class="material-icon">
+                                        <img src="assets/ShuttleEngine.png" />
+                                    </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                    <div class="cost-note">
+                        <strong>BUILD REQUIREMENTS</strong><br>
+
+                        <span class="object-type">
+                                ✦ Research: Shuttles
+                            </span>
+                        <span class="object-type">
+                                ✦ Crafting 8
+                            </span>
+                    </div>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- =====================================================
+         FLIGHT PROFILE
+         ===================================================== -->
+
+    <section class="section flight-profile">
+
+        <div class="section-title">
+            <h2>Flight Profile</h2>
+            <span>✦ Specs</span>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Cargo capacity
+                </div>
+
+                <div class="stat-number">
+                    3
+                    <span class="stat-unit">tons</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Fuel tank
+                </div>
+
+                <div class="stat-number">
+                    1 <span class="stat-unit">m³ chemfuel</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Fuel efficiency
+                </div>
+
+                <div class="stat-number">
+                    5 <span class="stat-unit">L/km</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Launch distance
+                </div>
+
+                <div class="stat-number">
+                    90 <span class="stat-unit">km</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    Maximum range
+                </div>
+
+                <div class="stat-number">
+                    200 <span class="stat-unit">km</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
