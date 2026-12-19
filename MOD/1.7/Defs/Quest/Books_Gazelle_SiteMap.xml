@@ -33,6 +33,7 @@
                     <li Class="Gazelle.BookOutcomeProperties_GiveSiteQuest">
                         <quests>
                             <li>PR_Gazelle_Quest_CrashedSaucer</li>
+                            <li>PR_Gazelle_Quest_DownedGazelle</li>
                         </quests>
                     </li>
                 </doers>

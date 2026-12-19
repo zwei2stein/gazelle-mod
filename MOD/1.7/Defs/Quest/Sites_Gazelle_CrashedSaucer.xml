@@ -1,7 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-    <!-- wreck and loot -->
+    <!-- shared parents -->
+
+    <GenStepDef Abstract="True" Name="PR_Gazelle_SaucerLootBase">
+        <genStep Class="Gazelle.GenStep_PlaceThingsNear">
+            <radius>8</radius>
+            <things>
+                <li>
+                    <thing>Chemfuel</thing>
+                    <stacks>2</stacks>
+                    <stackSize>30~60</stackSize>
+                </li>
+                <li>
+                    <thing>Steel</thing>
+                    <stackSize>50~100</stackSize>
+                </li>
+                <li>
+                    <thing>Plasteel</thing>
+                    <stackSize>10~25</stackSize>
+                </li>
+                <li>
+                    <thing>ComponentIndustrial</thing>
+                    <stackSize>2~5</stackSize>
+                </li>
+                <li>
+                    <thing>GravlitePanel</thing>
+                    <stackSize>5~10</stackSize>
+                </li>
+                <li>
+                    <thing>ComponentSpacer</thing>
+                    <stacks>0~1</stacks>
+                </li>
+                <li>
+                    <thing>ShuttleEngine</thing>
+                </li>
+            </things>
+        </genStep>
+    </GenStepDef>
+
+    <SitePartDef Abstract="True" Name="PR_Gazelle_SaucerGuardsPartBase">
+        <label>salvage crew</label>
+        <workerClass>Gazelle.SitePartWorker_HumanlikeFaction</workerClass>
+        <wantsThreatPoints>true</wantsThreatPoints>
+        <requiresFaction>true</requiresFaction>
+        <minFactionTechLevel>Industrial</minFactionTechLevel>
+    </SitePartDef>
+
+    <GenStepDef Abstract="True" Name="PR_Gazelle_SaucerGuardsBase">
+        <order>700</order>
+        <genStep Class="Gazelle.GenStep_DefendThingPawns">
+            <pawnGroupKindDef>Combat</pawnGroupKindDef>
+            <spawnRadius>10</spawnRadius>
+            <letterLabel>Salvage crew</letterLabel>
+        </genStep>
+    </GenStepDef>
+
+    <!-- ancient crashed saucer: wreck, loot, skeletons -->
+
     <SitePartDef>
         <defName>PR_Gazelle_CrashedSaucer</defName>
         <label>crashed flying saucer</label>
@@ -48,68 +104,151 @@
         </genStep>
     </GenStepDef>
 
-    <GenStepDef>
+    <GenStepDef ParentName="PR_Gazelle_SaucerLootBase">
         <defName>PR_Gazelle_CrashedSaucer_Loot</defName>
         <linkWithSite>PR_Gazelle_CrashedSaucer</linkWithSite>
         <order>451</order>
         <genStep Class="Gazelle.GenStep_PlaceThingsNear">
             <nearThing>PR_Gazelle_AncientCrashedFlyingSaucerChunk</nearThing>
-            <radius>8</radius>
-            <things>
-                <li>
-                    <thing>Chemfuel</thing>
-                    <stacks>2</stacks>
-                    <stackSize>30~60</stackSize>
-                </li>
-                <li>
-                    <thing>Steel</thing>
-                    <stackSize>50~100</stackSize>
-                </li>
-                <li>
-                    <thing>Plasteel</thing>
-                    <stackSize>10~25</stackSize>
-                </li>
-                <li>
-                    <thing>ComponentIndustrial</thing>
-                    <stackSize>2~5</stackSize>
-                </li>
-                <li>
-                    <thing>GravlitePanel</thing>
-                    <stackSize>5~10</stackSize>
-                </li>
-                <li>
-                    <thing>ComponentSpacer</thing>
-                    <stacks>0~1</stacks>
-                </li>
-                <li>
-                    <thing>ShuttleEngine</thing>
-                </li>
-            </things>
         </genStep>
     </GenStepDef>
 
-    <SitePartDef>
+    <GenStepDef>
+        <defName>PR_Gazelle_CrashedSaucer_Skeletons</defName>
+        <linkWithSite>PR_Gazelle_CrashedSaucer</linkWithSite>
+        <order>452</order>
+        <genStep Class="Gazelle.GenStep_CorpsesNear">
+            <nearThing>PR_Gazelle_AncientCrashedFlyingSaucerChunk</nearThing>
+            <radius>8</radius>
+            <count>2~3</count>
+            <pawnKinds>
+                <li>Drifter</li>
+            </pawnKinds>
+            <corpseAgeDaysRange>300~1000</corpseAgeDaysRange>
+            <forceNoGear>true</forceNoGear>
+        </genStep>
+    </GenStepDef>
+
+    <SitePartDef ParentName="PR_Gazelle_SaucerGuardsPartBase">
         <defName>PR_Gazelle_CrashedSaucerGuards</defName>
-        <label>salvage crew</label>
         <description>A hostile crew trying to get the crashed flying saucer airworthy again.</description>
-        <workerClass>Gazelle.SitePartWorker_HumanlikeFaction</workerClass>
-        <wantsThreatPoints>true</wantsThreatPoints>
-        <requiresFaction>true</requiresFaction>
-        <minFactionTechLevel>Industrial</minFactionTechLevel>
         <tags>
             <li>PR_Gazelle_CrashedSaucerGuards</li>
         </tags>
     </SitePartDef>
 
-    <GenStepDef>
+    <GenStepDef ParentName="PR_Gazelle_SaucerGuardsBase">
         <defName>PR_Gazelle_CrashedSaucer_Guards</defName>
         <linkWithSite>PR_Gazelle_CrashedSaucerGuards</linkWithSite>
-        <order>700</order>
         <genStep Class="Gazelle.GenStep_DefendThingPawns">
             <defendThing>PR_Gazelle_AncientCrashedFlyingSaucerChunk</defendThing>
-            <pawnGroupKindDef>Combat</pawnGroupKindDef>
-            <spawnRadius>10</spawnRadius>
-            <letterLabel>Salvage crew</letterLabel>
+            <letterText>A hostile crew is trying to get the crashed flying saucer airworthy again. They will defend it.</letterText>
+        </genStep>
+    </GenStepDef>
+
+    <!-- downed Gazelle: damaged player-owned shuttle, loot, dead crew -->
+
+    <SitePartDef>
+        <defName>PR_Gazelle_DownedGazelle</defName>
+        <label>crashed flying saucer</label>
+        <description>A flying saucer wreck. In good enough shape to attract someone who might want to take a chance at making it airworthy again.</description>
+        <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+        <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
+        <gravShipsCanLandOn>true</gravShipsCanLandOn>
+        <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+        <considerEnteringAsAttack>false</considerEnteringAsAttack>
+        <approachOrderString>Investigate {0}</approachOrderString>
+        <approachingReportString>Investigating {0}.</approachingReportString>
+        <tags>
+            <li>PR_Gazelle_DownedGazelle</li>
+        </tags>
+    </SitePartDef>
+
+    <GenStepDef>
+        <defName>PR_Gazelle_DownedGazelle_Shuttle</defName>
+        <linkWithSite>PR_Gazelle_DownedGazelle</linkWithSite>
+        <order>450</order>
+        <preventsGenSteps>
+            <li>PR_Gazelle_AncientJunkClusters</li>
+        </preventsGenSteps>
+        <genStep Class="GenStep_ScatterGroup">
+            <count>1</count>
+            <allowInWaterBiome>false</allowInWaterBiome>
+            <spotMustBeStandable>true</spotMustBeStandable>
+            <allowRoofed>false</allowRoofed>
+            <validators>
+                <li Class="ScattererValidator_Buildable">
+                    <radius>3</radius>
+                    <affordance>Heavy</affordance>
+                </li>
+            </validators>
+            <groups>
+                <li>
+                    <spawnAtCenter>PR_Gazelle_Shuttle</spawnAtCenter>
+                    <clusterRectRadius>4</clusterRectRadius>
+                    <filthDef>Filth_MachineBits</filthDef>
+                    <filthExpandBy>2</filthExpandBy>
+                    <filthChance>0.4</filthChance>
+                </li>
+            </groups>
+        </genStep>
+    </GenStepDef>
+
+    <GenStepDef ParentName="PR_Gazelle_SaucerLootBase">
+        <defName>PR_Gazelle_DownedGazelle_Loot</defName>
+        <linkWithSite>PR_Gazelle_DownedGazelle</linkWithSite>
+        <order>451</order>
+        <genStep Class="Gazelle.GenStep_PlaceThingsNear">
+            <nearThing>PR_Gazelle_Shuttle</nearThing>
+        </genStep>
+    </GenStepDef>
+
+    <GenStepDef>
+        <defName>PR_Gazelle_DownedGazelle_Setup</defName>
+        <linkWithSite>PR_Gazelle_DownedGazelle</linkWithSite>
+        <order>452</order>
+        <genStep Class="Gazelle.GenStep_SetupThingNear">
+            <thingDef>PR_Gazelle_Shuttle</thingDef>
+            <hitPointsRange>0.1~0.3</hitPointsRange>
+            <setPlayerFaction>true</setPlayerFaction>
+        </genStep>
+    </GenStepDef>
+
+    <GenStepDef>
+        <defName>PR_Gazelle_DownedGazelle_Crew</defName>
+        <linkWithSite>PR_Gazelle_DownedGazelle</linkWithSite>
+        <order>453</order>
+        <genStep Class="Gazelle.GenStep_CorpsesNear">
+            <nearThing>PR_Gazelle_Shuttle</nearThing>
+            <radius>8</radius>
+            <count>2~3</count>
+            <pawnKinds>
+                <li>TradersGuild_Citizen</li>
+                <li>TradersGuild_Gunner</li>
+                <li>TradersGuild_Elite</li>
+                <li>Salvager_Pirate</li>
+                <li>Salvager_Elite</li>
+                <li>AncientSoldier_Leader</li>
+            </pawnKinds>
+            <factionTechLevel>Spacer</factionTechLevel>
+            <corpseAgeDaysRange>0~1</corpseAgeDaysRange>
+            <biocodeWeaponChance>1</biocodeWeaponChance>
+        </genStep>
+    </GenStepDef>
+
+    <SitePartDef ParentName="PR_Gazelle_SaucerGuardsPartBase">
+        <defName>PR_Gazelle_DownedGazelleGuards</defName>
+        <description>A hostile crew trying to get the crashed flying saucer airworthy again.</description>
+        <tags>
+            <li>PR_Gazelle_DownedGazelleGuards</li>
+        </tags>
+    </SitePartDef>
+
+    <GenStepDef ParentName="PR_Gazelle_SaucerGuardsBase">
+        <defName>PR_Gazelle_DownedGazelle_Guards</defName>
+        <linkWithSite>PR_Gazelle_DownedGazelleGuards</linkWithSite>
+        <genStep Class="Gazelle.GenStep_DefendThingPawns">
+            <defendThing>PR_Gazelle_Shuttle</defendThing>
             <letterText>A hostile crew is trying to get the crashed flying saucer airworthy again. They will defend it.</letterText>
         </genStep>
     </GenStepDef>

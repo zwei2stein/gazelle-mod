@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    
+
     <QuestScriptDef>
         <defName>PR_Gazelle_Util_SiteQuest</defName>
         <root Class="QuestNode_Sequence">
@@ -162,10 +162,6 @@
         <randomlySelectable>false</randomlySelectable>
         <rootSelectionWeight>1</rootSelectionWeight>
         <autoAccept>true</autoAccept>
-    </QuestScriptDef>
-
-    <QuestScriptDef ParentName="PR_Gazelle_SiteQuestBase">
-        <defName>PR_Gazelle_Quest_CrashedSaucer</defName>
         <questNameRules>
             <rulesStrings>
                 <li>questName->[crashed] [saucer]</li>
@@ -178,6 +174,8 @@
                 <li>crashed->Descended</li>
                 <li>crashed->Wrecked</li>
                 <li>crashed->Landed</li>
+                <li>downed->Grounded</li>
+                <li>downed->Stranded</li>
 
                 <li>saucer->Flying Saucer</li>
                 <li>saucer->Alien Vessel</li>
@@ -208,17 +206,33 @@
                 <li>questMapFeature->crash site</li>
                 <li>questMapFeature->landing site</li>
                 <li>questMapFeature->landing trajectory</li>
+                <li>questMapFeature->last known position</li>
 
                 <li>questMapText->saucer down</li>
                 <li>questMapText->abundant loot</li>
                 <li>questMapText->could it be airworthy?</li>
             </rulesStrings>
         </questSubjectRules>
+    </QuestScriptDef>
+
+    <QuestScriptDef ParentName="PR_Gazelle_SiteQuestBase">
+        <defName>PR_Gazelle_Quest_CrashedSaucer</defName>
         <root Class="QuestNode_SubScript">
             <def>PR_Gazelle_Util_SiteQuest</def>
             <parms>
                 <siteTag>PR_Gazelle_CrashedSaucer</siteTag>
                 <siteGuardTag>PR_Gazelle_CrashedSaucerGuards</siteGuardTag>
+            </parms>
+        </root>
+    </QuestScriptDef>
+
+    <QuestScriptDef ParentName="PR_Gazelle_SiteQuestBase">
+        <defName>PR_Gazelle_Quest_DownedGazelle</defName>
+        <root Class="QuestNode_SubScript">
+            <def>PR_Gazelle_Util_SiteQuest</def>
+            <parms>
+                <siteTag>PR_Gazelle_DownedGazelle</siteTag>
+                <siteGuardTag>PR_Gazelle_DownedGazelleGuards</siteGuardTag>
             </parms>
         </root>
     </QuestScriptDef>
