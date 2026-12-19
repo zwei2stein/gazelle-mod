@@ -83,6 +83,7 @@ This shuttle is a successor to the Arkonid Leka-Disc transporter and is based on
 The Gazelle class of ships served as a scout ship in the early days of the Solar Empire. Eventually evolved into the Space Jet used by successor state, Terra.
 
 [url=https://github.com/zwei2stein/gazelle-mod/]Source Code[/url]
+
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3651274426]My Other Mods[/url]
 
 [hr][/hr]

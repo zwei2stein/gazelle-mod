@@ -2,9 +2,10 @@
 <ModMetaData>
     <name>Gazelle, a flying saucer shuttle</name>
     <author>zwei2stein</author>
+    <url>https://github.com/zwei2stein/gazelle-mod/</url>
     <description>Gazelle, a flying saucer shuttle. Based on the iconic vehicle from the Perry Rhodan space opera series</description>
     <packageId>zwei2stein.pr.gazelle</packageId>
-    <modVersion>1.1.0</modVersion>
+    <modVersion>1.2.0</modVersion>
     <supportedVersions>
         <li>1.6</li>
         <li>1.7</li>

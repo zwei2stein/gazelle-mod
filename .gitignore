@@ -1,2 +1,5 @@
 /.idea/*
 Folder.DotSettings.user
+/Source/Gazelle/.idea/*
+/Source/Gazelle/Gazelle/obj/*
+/Source/Gazelle/Gazelle.sln.DotSettings.user

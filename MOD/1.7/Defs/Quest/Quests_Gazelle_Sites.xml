@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    
+    <QuestScriptDef>
+        <defName>PR_Gazelle_Util_SiteQuest</defName>
+        <root Class="QuestNode_Sequence">
+            <nodes>
+                <li Class="QuestNode_SubScript">
+                    <def>Util_RandomizePointsChallengeRating</def>
+                    <parms>
+                        <pointsFactorTwoStar>1.5</pointsFactorTwoStar>
+                        <pointsFactorThreeStar>2</pointsFactorThreeStar>
+                    </parms>
+                </li>
+
+                <li Class="QuestNode_SubScript">
+                    <def>Util_AdjustPointsForDistantFight</def>
+                </li>
+
+                <li Class="QuestNode_Set">
+                    <name>siteDistRange</name>
+                    <value>40~120</value>
+                </li>
+
+                <li Class="QuestNode_GetMap">
+                    <canBeSpace>true</canBeSpace>
+                </li>
+
+                <li Class="QuestNode_IsSet">
+                    <name>discoveryMethod</name>
+                    <elseNode Class="QuestNode_RandomNode">
+                        <nodes>
+                            <li Class="QuestNode_Set">
+                                <name>discoveryMethod</name>
+                                <value>You have discovered</value>
+                            </li>
+                        </nodes>
+                    </elseNode>
+                </li>
+
+                <li Class="QuestNode_GetSiteTile">
+                    <storeAs>siteTile</storeAs>
+                    <preferCloserTiles>true</preferCloserTiles>
+                    <selectLandmarkChance>1</selectLandmarkChance>
+                    <allowedLandmarks>
+                        <li>Oasis</li>
+                        <li>Lake</li>
+                        <li>LakeWithIsland</li>
+                        <li>LakeWithIslands</li>
+                        <li>Pond</li>
+                        <li>DryLake</li>
+                        <li>ToxicLake</li>
+                        <li>Wetland</li>
+                        <li>HotSprings</li>
+                        <li>Archipelago</li>
+                        <li>CoastalIsland</li>
+                        <li>Peninsula</li>
+                        <li>Bay</li>
+                        <li>Fjord</li>
+                        <li>CoastalAtoll</li>
+                        <li>Iceberg</li>
+                        <li>Valley</li>
+                        <li>Cavern</li>
+                        <li>Chasm</li>
+                        <li>Crevasse</li>
+                        <li>Plateau</li>
+                        <li>IceDunes</li>
+                        <li>Cliffs</li>
+                        <li>Hollow</li>
+                        <li>Basin</li>
+                        <li>TerraformingScar</li>
+                        <li>LavaLake</li>
+                        <li>LavaCrater</li>
+                        <li>LavaFlow</li>
+                        <li>Dunes</li>
+                        <li>Ruins</li>
+                        <li>FrozenRuins</li>
+                        <li>AncientSmokeVent</li>
+                        <li>AncientHeatVent</li>
+                        <li>AncientQuarry</li>
+                        <li>AbandonedColonyTribal</li>
+                        <li>AbandonedColonyOutlander</li>
+                        <li>AncientLaunchSite</li>
+                        <li>Harbor</li>
+                        <li>AncientGarrison</li>
+                        <li>AncientWarehouse</li>
+                        <li>AncientChemfuelRefinery</li>
+                    </allowedLandmarks>
+                </li>
+
+                <li Class="QuestNode_ViolentQuestsAllowed">
+                    <node Class="QuestNode_Set">
+                        <name>siteGuardChance</name>
+                        <value>1</value>
+                    </node>
+                    <elseNode Class="QuestNode_Set">
+                        <name>siteGuardChance</name>
+                        <value>0</value>
+                    </elseNode>
+                </li>
+
+                <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+                    <storeAs>sitePartDefs</storeAs>
+                    <storeFactionAs>siteFaction</storeFactionAs>
+                    <sitePartsTags>
+                        <li>
+                            <tag>$siteTag</tag>
+                        </li>
+                        <li>
+                            <tag>$siteGuardTag</tag>
+                            <chance>$siteGuardChance</chance>
+                        </li>
+                    </sitePartsTags>
+                </li>
+
+                <li Class="QuestNode_GetDefaultSitePartsParams">
+                    <tile>$siteTile</tile>
+                    <faction>$siteFaction</faction>
+                    <sitePartDefs>$sitePartDefs</sitePartDefs>
+                    <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+                </li>
+
+                <li Class="QuestNode_SubScript">
+                    <def>Util_GenerateSite</def>
+                    <parms>
+                        <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+                    </parms>
+                </li>
+
+                <li Class="QuestNode_SpawnWorldObjects">
+                    <worldObjects>$site</worldObjects>
+                </li>
+
+                <li Class="QuestNode_WorldObjectTimeout">
+                    <worldObject>$site</worldObject>
+                    <isQuestTimeout>true</isQuestTimeout>
+                    <delayTicks>$(randInt(25,35)*60000)</delayTicks>
+                    <inSignalDisable>site.MapGenerated</inSignalDisable>
+                    <node Class="QuestNode_Sequence">
+                        <nodes>
+                            <li Class="QuestNode_Letter">
+                                <label TKey="LetterLabelQuestExpired">Quest expired: [resolvedQuestName]</label>
+                                <text TKey="LetterTextQuestExpired">[siteExpiredText] The quest [resolvedQuestName] has expired.</text>
+                            </li>
+                            <li Class="QuestNode_End">
+                                <outcome>Fail</outcome>
+                            </li>
+                        </nodes>
+                    </node>
+                </li>
+
+                <li Class="QuestNode_NoWorldObject">
+                    <worldObject>$site</worldObject>
+                    <node Class="QuestNode_End" />
+                </li>
+            </nodes>
+        </root>
+    </QuestScriptDef>
+
+    <QuestScriptDef Abstract="True" Name="PR_Gazelle_SiteQuestBase">
+        <isRootSpecial>true</isRootSpecial>
+        <randomlySelectable>false</randomlySelectable>
+        <rootSelectionWeight>1</rootSelectionWeight>
+        <autoAccept>true</autoAccept>
+    </QuestScriptDef>
+
+    <QuestScriptDef ParentName="PR_Gazelle_SiteQuestBase">
+        <defName>PR_Gazelle_Quest_CrashedSaucer</defName>
+        <questNameRules>
+            <rulesStrings>
+                <li>questName->[crashed] [saucer]</li>
+                <li>questName->The [crashed] [saucer]</li>
+                <li>questName->The [saucer] has landed!</li>
+                <li>questName->It [crashed]! [saucer] is here!</li>
+
+                <li>crashed->Crashed</li>
+                <li>crashed->Downed</li>
+                <li>crashed->Descended</li>
+                <li>crashed->Wrecked</li>
+                <li>crashed->Landed</li>
+
+                <li>saucer->Flying Saucer</li>
+                <li>saucer->Alien Vessel</li>
+                <li>saucer->Disc</li>
+                <li>saucer->Gazelle</li>
+                <li>saucer->UFO</li>
+            </rulesStrings>
+        </questNameRules>
+        <questDescriptionRules>
+            <rulesStrings>
+                <li>questDescription->[discoveryMethod] the location of a crashed or landed flying saucer. Unlike most such wrecks, it was never fully stripped.\n\nIt seems that [allSitePartsDescriptionsExceptFirst]</li>
+            </rulesStrings>
+        </questDescriptionRules>
+        <questContentRules>
+            <rulesStrings>
+                <li>siteExpiredText->Someone else is trying to repair the flying saucer.</li>
+            </rulesStrings>
+        </questContentRules>
+        <questSubjectRules>
+            <rulesStrings>
+                <li>subject->flying saucers</li>
+                <li>subject->crashed saucers</li>
+                <li>subject->vessels</li>
+                <li>subject->spacecraft</li>
+                <li>subject->UFO</li>
+
+                <li>questMapFeature->drawing of a flying saucer</li>
+                <li>questMapFeature->crash site</li>
+                <li>questMapFeature->landing site</li>
+                <li>questMapFeature->landing trajectory</li>
+
+                <li>questMapText->saucer down</li>
+                <li>questMapText->abundant loot</li>
+                <li>questMapText->could it be airworthy?</li>
+            </rulesStrings>
+        </questSubjectRules>
+        <root Class="QuestNode_SubScript">
+            <def>PR_Gazelle_Util_SiteQuest</def>
+            <parms>
+                <siteTag>PR_Gazelle_CrashedSaucer</siteTag>
+                <siteGuardTag>PR_Gazelle_CrashedSaucerGuards</siteGuardTag>
+            </parms>
+        </root>
+    </QuestScriptDef>
+
+</Defs>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <RulePackDef>
+        <defName>PR_Gazelle_Namer_SightingsReport</defName>
+        <include>
+            <li>MapUtility</li>
+        </include>
+        <rulePack>
+            <rulesStrings>
+                <li>title(p=3)->[reportNoun] of [subject]</li>
+                <li>title(p=2)->[reportAdj] [reportNoun] of [subject]</li>
+                <li>title(p=2)->[place] [reportNoun]</li>
+                <li>title->[ANYPAWN_nameIndef]'s [reportNoun]</li>
+                <li>title->[reportNoun]: [subject] over [place]</li>
+                <li>title->what [ANYPAWN_nameIndef] saw</li>
+                <li>title->abduction of [ANYPAWN_nameIndef]!</li>
+                <li>title->strange lights over [place]</li>
+
+                <li>reportNoun(p=3)->sightings report</li>
+                <li>reportNoun(p=2)->eyewitness accounts</li>
+                <li>reportNoun->testimonies</li>
+                <li>reportNoun->sightings</li>
+                <li>reportNoun->urban legends</li>
+                
+                <li>reportAdj->unexplained</li>
+                <li>reportAdj->unofficial</li>
+                <li>reportAdj->collected</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+    <RulePackDef>
+        <defName>PR_Gazelle_Description_SightingsReport</defName>
+        <include>
+            <li>MapUtility</li>
+        </include>
+        <rulePack>
+            <rulesStrings>
+                <!-- Roots -->
+                <li>desc->a [docType] compiling [witnessCount] eyewitness accounts of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+                <li>desc->a [docType] filled with [witnessCount] testimonies about [subject]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+                <li>desc->this [docType] collects [witnessCount] reports of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+
+                <!-- Document -->
+                <li>docType->typed dossier</li>
+                <li>docType->handwritten bundle</li>
+                <li>docType->bundle of statements</li>
+                <li>docType->stack of transcripts</li>
+                <li>docType->folder of witness reports</li>
+                <li>docType->notebook</li>
+                <li>docType->worn notebook</li>
+                <li>docType->ring binder</li>
+
+                <li>witnessCount->two</li>
+                <li>witnessCount->three</li>
+                <li>witnessCount->a couple of</li>
+                <li>witnessCount->several</li>
+                <li>witnessCount->a dozen</li>
+                <li>witnessCount->dozens of</li>
+                <li>witnessCount->REDACTED</li>
+
+                <li>seenWhere->near REDACTED</li>
+                <li>seenWhere->over [place]</li>
+                <li>seenWhere->near [place]</li>
+                <li>seenWhere->behind the clouds over [place]</li>
+                <li>seenWhere->above the [direction] hills</li>
+                <li>seenWhere->moving against the night sky</li>
+
+                <!-- The one account that matters -->
+                <li>credibleOne->Only the account from [witness] is detailed and credible enough to point to a real location.</li>
+                <li>credibleOne->The tale from [witness] stands out.</li>
+                <li>credibleOne->The account of [witness] is precise enough to be worth following up.</li>
+                <li>credibleOne->REDACTED stated that REDACTED, its noteworthy accuracy of REDACTED makes the tale worth pursuing.</li>
+
+                <li>witness->[ANYPAWN_nameFull] of [ANYPAWN_factionName]</li>
+                <li>witness->a [ANYPAWN_kind] named [ANYPAWN_nameIndef]</li>
+                <li>witness->an anonymous [ANYPAWN_kind]</li>
+                <li>witness->a drifter</li>
+                <li>witness->a passing trader</li>
+                <li>witness->a local fool</li>
+                <li>witness->a mental patient</li>
+                <li>witness->REDACTED</li>
+
+                <!-- Quest info -->
+                <li>mapNote->Someone has already drawn a map of the location, marked '[mapText]'.</li>
+                <li>mapNote->Part of the testimony is a hand-drawn map. A [mapFeature] is circled and labeled '[mapText]'.</li>
+                <li>mapNote->A hand-drawn map was included. A [mapFeature] is labeled '[mapText]'.</li>
+                <li>mapNote->A hand-drawn map is attached. '[mapText]' was hastily scribbled next to an 'X'.</li>
+                <li>mapNote->Stolen military map with '[mapText]' written over a scratched-out REDACTED.</li>
+
+                <li>mapText(p=10)->[questMapText]</li>
+                <li>mapText(p=2)->[subject]</li>
+                <li>mapText->it came down here</li>
+                <li>mapText->this is a public secret</li>
+                <li>mapText->many pigskins died to scout this location</li>
+
+                <li>mapFeature(p=8)->[questMapFeature]</li>
+                <li>mapFeature->ridge</li>
+                <li>mapFeature->stone formation</li>
+                <li>mapFeature->lone rock</li>
+                <li>mapFeature->lone tree</li>
+                <li>mapFeature->REDACTED</li>
+
+                <!-- Optional extras -->
+                <li>maybe_compiler-></li>
+                <li>maybe_compiler->\n\nIt contains a note "[ANYPAWN_kind] from [ANYPAWN_factionName] cannot be allowed to see it!"</li>
+                <li>maybe_compiler->\n\nEach page has "Destroy if [ANYPAWN_factionName] comes" note.</li>
+                <li>maybe_compiler->\n\nIt was compiled by [ANYPAWN_nameFull], a [ANYPAWN_kind] from [ANYPAWN_factionName].</li>
+                <li>maybe_compiler->\n\nThe last entry is dated [date].</li>
+                <li>maybe_compiler->\n\nThe last entry seems unfinished.</li>
+
+                <li>maybe_condition-></li>
+                <li>maybe_condition->Handwriting is exceptionally poor.</li>
+                <li>maybe_condition->Text was heavily annotated.</li>
+                <li>maybe_condition->Several pages are stained with blood.</li>
+                <li>maybe_condition->Several pages are marked with blood.</li>
+                <li>maybe_condition->Several pages are stained with ink, making it unintentionally redacted.</li>
+                <li>maybe_condition->Some names are blacked out.</li>
+                <li>maybe_condition->The front page is labeled 'Believe!'.</li>
+            </rulesStrings>
+        </rulePack>
+    </RulePackDef>
+
+</Defs>

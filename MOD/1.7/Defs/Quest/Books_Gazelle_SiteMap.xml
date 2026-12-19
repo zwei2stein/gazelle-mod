@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <ThingDef ParentName="BookBase">
+        <defName>PR_Gazelle_Book_SiteMap</defName>
+        <label>flying saucer sightings report</label>
+        <description>A document compiling eyewitness testimonies of several flying saucer sightings. One of them is detailed and credible enough to point to a location of interest that is worth exploring. Someone has already made a hand-drawn map of the location.</description>
+        <graphicData>
+            <texPath>Things/Item/PR/Gazelle/TruthBook/TruthBook_Item</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>0.8</drawSize>
+        </graphicData>
+        <statBases>
+            <MarketValue>180</MarketValue>
+        </statBases>
+        <comps Inherit="False">
+            <li Class="CompProperties_Forbiddable" />
+            <li Class="CompProperties_Book">
+                <nameMaker>PR_Gazelle_Namer_SightingsReport</nameMaker>
+                <descriptionMaker>PR_Gazelle_Description_SightingsReport</descriptionMaker>
+                <ageYearsRange>0~100</ageYearsRange>
+                <openGraphic>
+                    <texPath>Things/Item/PR/Gazelle/TruthBook/TruthBook_Open</texPath>
+                    <graphicClass>Graphic_Multi</graphicClass>
+                    <drawSize>0.7</drawSize>
+                </openGraphic>
+                <verticalGraphic>
+                    <texPath>Things/Item/PR/Gazelle/TruthBook/TruthBook_Vertical</texPath>
+                    <graphicClass>Graphic_Multi</graphicClass>
+                    <addTopAltitudeBias>true</addTopAltitudeBias>
+                </verticalGraphic>
+                <doers>
+                    <li Class="Gazelle.BookOutcomeProperties_GiveSiteQuest">
+                        <quests>
+                            <li>PR_Gazelle_Quest_CrashedSaucer</li>
+                        </quests>
+                    </li>
+                </doers>
+            </li>
+        </comps>
+    </ThingDef>
+
+</Defs>
