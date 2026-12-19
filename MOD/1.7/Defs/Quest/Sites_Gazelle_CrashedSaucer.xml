@@ -65,6 +65,7 @@
         <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
         <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
         <gravShipsCanLandOn>true</gravShipsCanLandOn>
+        <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
         <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
         <considerEnteringAsAttack>false</considerEnteringAsAttack>
         <approachOrderString>Investigate {0}</approachOrderString>
@@ -155,6 +156,7 @@
         <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
         <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
         <gravShipsCanLandOn>true</gravShipsCanLandOn>
+        <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
         <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
         <considerEnteringAsAttack>false</considerEnteringAsAttack>
         <approachOrderString>Investigate {0}</approachOrderString>

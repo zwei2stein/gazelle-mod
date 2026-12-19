@@ -18,6 +18,7 @@
             <li Class="CompProperties_Book">
                 <nameMaker>PR_Gazelle_Namer_SightingsReport</nameMaker>
                 <descriptionMaker>PR_Gazelle_Description_SightingsReport</descriptionMaker>
+                <pickWeight>0.35</pickWeight>
                 <ageYearsRange>0~100</ageYearsRange>
                 <openGraphic>
                     <texPath>Things/Item/PR/Gazelle/TruthBook/TruthBook_Open</texPath>
