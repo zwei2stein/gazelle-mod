@@ -174,13 +174,14 @@
                 <li>crashed->Descended</li>
                 <li>crashed->Wrecked</li>
                 <li>crashed->Landed</li>
-                <li>downed->Grounded</li>
-                <li>downed->Stranded</li>
+                <li>crashed->Grounded</li>
+                <li>crashed->Stranded</li>
 
                 <li>saucer->Flying Saucer</li>
                 <li>saucer->Alien Vessel</li>
                 <li>saucer->Disc</li>
                 <li>saucer->Gazelle</li>
+                <li>saucer->Spaceship</li>
                 <li>saucer->UFO</li>
             </rulesStrings>
         </questNameRules>

@@ -71,7 +71,7 @@
                 <li>credibleOne->Only the account from [witness] is detailed and credible enough to point to a real location.</li>
                 <li>credibleOne->The tale from [witness] stands out.</li>
                 <li>credibleOne->The account of [witness] is precise enough to be worth following up.</li>
-                <li>credibleOne->REDACTED stated that REDACTED, its noteworthy accuracy of REDACTED makes the tale worth pursuing.</li>
+                <li>credibleOne->REDACTED stated that REDACTED, its remarkable accuracy of REDACTED makes the tale worth pursuing.</li>
 
                 <li>witness->[ANYPAWN_nameFull] of [ANYPAWN_factionName]</li>
                 <li>witness->a [ANYPAWN_kind] named [ANYPAWN_nameIndef]</li>
@@ -88,36 +88,46 @@
                 <li>mapNote->A hand-drawn map was included. A [mapFeature] is labeled '[mapText]'.</li>
                 <li>mapNote->A hand-drawn map is attached. '[mapText]' was hastily scribbled next to an 'X'.</li>
                 <li>mapNote->Stolen military map with '[mapText]' written over a scratched-out REDACTED.</li>
+                <li>mapNote->Rough map drawn by a child. A [mapFeature] is drawn in much greater detail than the rest.</li>
 
                 <li>mapText(p=10)->[questMapText]</li>
                 <li>mapText(p=2)->[subject]</li>
                 <li>mapText->it came down here</li>
-                <li>mapText->this is a public secret</li>
-                <li>mapText->many pigskins died to scout this location</li>
+                <li>mapText->worth exploring</li>
+                <li>mapText->DANGER</li>
+                <li>mapText->THEY are here</li>
+                <li>mapText->a secret location</li>
+                <li>mapText->many pigskins died scouting this location</li>
 
                 <li>mapFeature(p=8)->[questMapFeature]</li>
                 <li>mapFeature->ridge</li>
                 <li>mapFeature->stone formation</li>
                 <li>mapFeature->lone rock</li>
                 <li>mapFeature->lone tree</li>
+                <li>mapFeature->rock circle</li>
                 <li>mapFeature->REDACTED</li>
 
                 <!-- Optional extras -->
                 <li>maybe_compiler-></li>
                 <li>maybe_compiler->\n\nIt contains a note "[ANYPAWN_kind] from [ANYPAWN_factionName] cannot be allowed to see it!"</li>
-                <li>maybe_compiler->\n\nEach page has "Destroy if [ANYPAWN_factionName] comes" note.</li>
+                <li>maybe_compiler->\n\nThe front page has scribbles "Destroy if [ANYPAWN_factionName] comes" note.</li>
                 <li>maybe_compiler->\n\nIt was compiled by [ANYPAWN_nameFull], a [ANYPAWN_kind] from [ANYPAWN_factionName].</li>
                 <li>maybe_compiler->\n\nThe last entry is dated [date].</li>
                 <li>maybe_compiler->\n\nThe last entry seems unfinished.</li>
+                <li>maybe_compiler->\n\nThe final entry is 'Do not believe their lies!'</li>
 
                 <li>maybe_condition-></li>
+                <li>maybe_condition->There are burn marks on one side.</li>
+                <li>maybe_condition->There are odd gaps in page numbers.</li>
+                <li>maybe_condition->Several pages were torn out violently.</li>
                 <li>maybe_condition->Handwriting is exceptionally poor.</li>
-                <li>maybe_condition->Text was heavily annotated.</li>
+                <li>maybe_condition->The text was heavily annotated.</li>
                 <li>maybe_condition->Several pages are stained with blood.</li>
                 <li>maybe_condition->Several pages are marked with blood.</li>
                 <li>maybe_condition->Several pages are stained with ink, making it unintentionally redacted.</li>
                 <li>maybe_condition->Some names are blacked out.</li>
                 <li>maybe_condition->The front page is labeled 'Believe!'.</li>
+                <li>maybe_condition->It often references "THEY". Who are they?</li>
             </rulesStrings>
         </rulePack>
     </RulePackDef>
