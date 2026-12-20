@@ -16,5 +16,14 @@ namespace Gazelle
 
             return map.Center;
         }
+
+        // Random standable for pawn with fallback
+        public static IntVec3 FreeItemCellNear(Map map, IntVec3 center, int radius)
+        {
+            if (CellFinder.TryFindRandomCellNear(center, map, radius, c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 cell))
+                return cell;
+
+            return center;
+        }
     }
 }

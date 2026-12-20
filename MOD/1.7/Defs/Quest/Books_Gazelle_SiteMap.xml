@@ -13,8 +13,7 @@
         <statBases>
             <MarketValue>180</MarketValue>
         </statBases>
-        <comps Inherit="False">
-            <li Class="CompProperties_Forbiddable" />
+        <comps>
             <li Class="CompProperties_Book">
                 <nameMaker>PR_Gazelle_Namer_SightingsReport</nameMaker>
                 <descriptionMaker>PR_Gazelle_Description_SightingsReport</descriptionMaker>

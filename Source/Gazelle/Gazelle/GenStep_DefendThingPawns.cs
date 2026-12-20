@@ -32,24 +32,39 @@ namespace Gazelle
                 return;
 
             var center = MapThingUtility.PositionOfFirstOrCenter(map, defendThing);
-            var lord = LordMaker.MakeNewLord(faction, new LordJob_DefendPoint(center, wanderRadius, defendRadius), map);
 
             int seed = OutpostSitePartUtility.GetPawnGroupMakerSeed(sitePart.parms);
             var groupParms = GroupMakerParms(map.Tile, faction, sitePart.parms.threatPoints, seed);
 
-            var lookTargets = new LookTargets();
+            var spawned = new List<Pawn>();
             foreach (var pawn in PawnGroupMakerUtility.GeneratePawns(groupParms))
             {
-                if (CellFinder.TryFindRandomCellNear(center, map, spawnRadius, c => c.Standable(map), out IntVec3 cell))
+                if (TryFindSpawnCell(map, center, out IntVec3 cell))
                 {
                     GenSpawn.Spawn(pawn, cell, map);
-                    lord.AddPawn(pawn);
-                    lookTargets.targets.Add(pawn);
+                    spawned.Add(pawn);
+                }
+                else
+                {
+                    // Same as vanilla PawnGenerator for pawns it cannot use.
+                    Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Discard);
                 }
             }
 
-            if (lookTargets.Any && !letterLabel.NullOrEmpty())
-                Find.LetterStack.ReceiveLetter(letterLabel, letterText, LetterDefOf.ThreatSmall, lookTargets);
+            if (spawned.Count == 0)
+                return;
+
+            LordMaker.MakeNewLord(faction, new LordJob_DefendPoint(center, wanderRadius, defendRadius), map, spawned);
+
+            if (!letterLabel.NullOrEmpty())
+                Find.LetterStack.ReceiveLetter(letterLabel, letterText, LetterDefOf.ThreatSmall, new LookTargets(spawned));
+        }
+
+        // Near the defended thing first, then a wider ring before giving up.
+        private bool TryFindSpawnCell(Map map, IntVec3 center, out IntVec3 cell)
+        {
+            return CellFinder.TryFindRandomCellNear(center, map, spawnRadius, c => c.Standable(map), out cell)
+                || CellFinder.TryFindRandomCellNear(center, map, spawnRadius * 3, c => c.Standable(map), out cell);
         }
 
         private PawnGroupMakerParms GroupMakerParms(PlanetTile tile, Faction faction, float points, int seed)

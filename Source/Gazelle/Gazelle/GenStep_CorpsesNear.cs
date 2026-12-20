@@ -49,7 +49,7 @@ namespace Gazelle
                     continue;
 
                 AgeCorpse(corpse);
-                GenPlace.TryPlaceThing(corpse, FindCell(map, center), map, ThingPlaceMode.Near);
+                GenPlace.TryPlaceThing(corpse, MapThingUtility.FreeItemCellNear(map, center, radius), map, ThingPlaceMode.Near);
             }
         }
 
@@ -59,7 +59,7 @@ namespace Gazelle
                 return null;
 
             if (Find.FactionManager.AllFactionsListForReading
-                .Where(f => !f.IsPlayer && !f.temporary && !f.defeated && f.def.humanlikeFaction && f.def.techLevel == factionTechLevel)
+                .Where(f => !f.IsPlayer && !f.Hidden && !f.temporary && !f.defeated && f.def.humanlikeFaction && f.def.techLevel == factionTechLevel)
                 .TryRandomElement(out Faction faction))
                 return faction;
 
@@ -105,14 +105,6 @@ namespace Gazelle
                 return;
 
             thing.HitPoints = Mathf.Clamp(Mathf.RoundToInt(thing.MaxHitPoints * range.RandomInRange), 1, thing.MaxHitPoints);
-        }
-
-        private IntVec3 FindCell(Map map, IntVec3 center)
-        {
-            if (CellFinder.TryFindRandomCellNear(center, map, radius, c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 cell))
-                return cell;
-
-            return center;
         }
     }
 }

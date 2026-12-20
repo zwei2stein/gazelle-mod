@@ -27,17 +27,9 @@ namespace Gazelle
                 {
                     var thing = ThingMaker.MakeThing(entry.thing, GenStuff.DefaultStuffFor(entry.thing));
                     thing.stackCount = Mathf.Clamp(entry.stackSize.RandomInRange, 1, entry.thing.stackLimit);
-                    GenPlace.TryPlaceThing(thing, FindCell(map, center), map, ThingPlaceMode.Near);
+                    GenPlace.TryPlaceThing(thing, MapThingUtility.FreeItemCellNear(map, center, radius), map, ThingPlaceMode.Near);
                 }
             }
-        }
-
-        private IntVec3 FindCell(Map map, IntVec3 center)
-        {
-            if (CellFinder.TryFindRandomCellNear(center, map, radius, c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 cell))
-                return cell;
-
-            return center;
         }
     }
 
