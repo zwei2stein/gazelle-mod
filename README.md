@@ -15,6 +15,8 @@ Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=378
 
 ![](/Publishing/tech.png)
 
+![](/Publishing/book.png)
+
 ### Steam mod page info
 
 [Steam blurb text is in this repo](/Publishing/steam.txt)
@@ -24,6 +26,8 @@ Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=378
 ![](/Publishing/02_colors.png)
 
 ![](/Publishing/03_requirements.png)
+
+![](/Publishing/04_bonus_book.png)
 
 ## License
 
