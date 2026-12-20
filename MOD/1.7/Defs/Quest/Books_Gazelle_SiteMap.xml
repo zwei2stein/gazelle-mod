@@ -36,6 +36,13 @@
                             <li>PR_Gazelle_Quest_DownedGazelle</li>
                         </quests>
                     </li>
+                    <li Class="BookOutcomeProperties_GainAnomalyResearch" MayRequire="Ludeon.RimWorld.Anomaly">
+                        <tabs>
+                            <Anomaly />
+                        </tabs>
+                        <ignoreZeroBaseCost>false</ignoreZeroBaseCost>
+                        <usesHiddenProjects>true</usesHiddenProjects>
+                    </li>
                 </doers>
             </li>
         </comps>
