@@ -38,9 +38,9 @@
         <rulePack>
             <rulesStrings>
                 <!-- Roots -->
-                <li>desc->a [docType] compiling [witnessCount] eyewitness accounts of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
-                <li>desc->a [docType] filled with [witnessCount] testimonies about [subject]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
-                <li>desc->this [docType] collects [witnessCount] reports of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+                <li>desc->A [docType] compiling [witnessCount] eyewitness accounts of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+                <li>desc->A [docType] filled with [witnessCount] testimonies about [subject]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
+                <li>desc->This [docType] collects [witnessCount] reports of [subject] seen [seenWhere]. [credibleOne] [mapNote] [maybe_compiler] [maybe_condition]</li>
 
                 <!-- Document -->
                 <li>docType->typed dossier</li>
@@ -70,11 +70,11 @@
                 <!-- The one account that matters -->
                 <li>credibleOne->Only the account from [witness] is detailed and credible enough to point to a real location.</li>
                 <li>credibleOne->The tale from [witness] stands out.</li>
-                <li>credibleOne->The account of [witness] is precise enough to be worth following up.</li>
-                <li>credibleOne->REDACTED stated that REDACTED, its remarkable accuracy of REDACTED makes the tale worth pursuing.</li>
+                <li>credibleOne->The account of [witness] is precise enough to be worth following up on.</li>
+                <li>credibleOne->REDACTED stated that REDACTED. The remarkable accuracy of REDACTED makes the tale worth pursuing.</li>
 
                 <li>witness->[ANYPAWN_nameFull] of [ANYPAWN_factionName]</li>
-                <li>witness->a [ANYPAWN_kind] named [ANYPAWN_nameIndef]</li>
+                <li>witness->a local [ANYPAWN_kind] named [ANYPAWN_nameIndef]</li>
                 <li>witness->an anonymous [ANYPAWN_kind]</li>
                 <li>witness->a drifter</li>
                 <li>witness->a passing trader</li>
@@ -87,8 +87,8 @@
                 <li>mapNote->Part of the testimony is a hand-drawn map. A [mapFeature] is circled and labeled '[mapText]'.</li>
                 <li>mapNote->A hand-drawn map was included. A [mapFeature] is labeled '[mapText]'.</li>
                 <li>mapNote->A hand-drawn map is attached. '[mapText]' was hastily scribbled next to an 'X'.</li>
-                <li>mapNote->Stolen military map with '[mapText]' written over a scratched-out REDACTED.</li>
-                <li>mapNote->Rough map drawn by a child. A [mapFeature] is drawn in much greater detail than the rest.</li>
+                <li>mapNote->A stolen military map is attached, with '[mapText]' written over a scratched-out REDACTED.</li>
+                <li>mapNote->A rough map drawn by a child is included. A [mapFeature] is drawn in much greater detail than the rest.</li>
 
                 <li>mapText(p=10)->[questMapText]</li>
                 <li>mapText(p=2)->[subject]</li>
@@ -109,25 +109,27 @@
 
                 <!-- Optional extras -->
                 <li>maybe_compiler-></li>
-                <li>maybe_compiler->\n\nIt contains a note "[ANYPAWN_kind] from [ANYPAWN_factionName] cannot be allowed to see it!"</li>
-                <li>maybe_compiler->\n\nThe front page has scribbles "Destroy if [ANYPAWN_factionName] comes" note.</li>
-                <li>maybe_compiler->\n\nIt was compiled by [ANYPAWN_nameFull], a [ANYPAWN_kind] from [ANYPAWN_factionName].</li>
+                <li>maybe_compiler->\n\nIt contains a note: 'No one from [ANYPAWN_factionName] can be allowed to see this!'</li>
+                <li>maybe_compiler->\n\nScribbled on the front page: 'Destroy if [ANYPAWN_factionName] comes!'</li>
+                <li>maybe_compiler->\n\nIt was compiled by [ANYPAWN_nameFull], from [ANYPAWN_factionName].</li>
                 <li>maybe_compiler->\n\nThe last entry is dated [date].</li>
                 <li>maybe_compiler->\n\nThe last entry seems unfinished.</li>
-                <li>maybe_compiler->\n\nThe final entry is 'Do not believe their lies!'</li>
+                <li>maybe_compiler->\n\nThe final entry reads: 'Do not believe their lies!'</li>
+                <li>maybe_compiler->\n\nThe final entry reads: 'The [ANYPAWN_kind] will lie to you.'</li>
+                <li>maybe_compiler->\n\nThe final entry reads: 'Local [ANYPAWN_kind] knows the truth.'</li>
 
                 <li>maybe_condition-></li>
                 <li>maybe_condition->There are burn marks on one side.</li>
                 <li>maybe_condition->There are odd gaps in page numbers.</li>
                 <li>maybe_condition->Several pages were torn out violently.</li>
-                <li>maybe_condition->Handwriting is exceptionally poor.</li>
-                <li>maybe_condition->The text was heavily annotated.</li>
+                <li>maybe_condition->The handwriting is exceptionally poor.</li>
+                <li>maybe_condition->The text is heavily annotated.</li>
                 <li>maybe_condition->Several pages are stained with blood.</li>
-                <li>maybe_condition->Several pages are marked with blood.</li>
-                <li>maybe_condition->Several pages are stained with ink, making it unintentionally redacted.</li>
+                <li>maybe_condition->Several pages are smeared with blood.</li>
+                <li>maybe_condition->Ink stains have unintentionally redacted several pages.</li>
                 <li>maybe_condition->Some names are blacked out.</li>
                 <li>maybe_condition->The front page is labeled 'Believe!'.</li>
-                <li>maybe_condition->It often references "THEY". Who are they?</li>
+                <li>maybe_condition->It often refers to 'THEY'. Who are they?</li>
             </rulesStrings>
         </rulePack>
     </RulePackDef>

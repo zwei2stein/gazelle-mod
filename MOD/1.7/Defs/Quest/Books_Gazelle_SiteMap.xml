@@ -4,7 +4,7 @@
     <ThingDef ParentName="BookBase">
         <defName>PR_Gazelle_Book_SiteMap</defName>
         <label>flying saucer sightings report</label>
-        <description>A document compiling eyewitness testimonies of several flying saucer sightings. One of them is detailed and credible enough to point to a location of interest that is worth exploring. Someone has already made a hand-drawn map of the location.</description>
+        <description>A document compiling eyewitness testimonies of several flying saucer sightings. One of them is detailed and credible enough to point to a location worth exploring. Someone has already drawn a map of it.</description>
         <graphicData>
             <texPath>Things/Item/PR/Gazelle/TruthBook/TruthBook_Item</texPath>
             <graphicClass>Graphic_Single</graphicClass>

@@ -8,7 +8,7 @@
         <slot>Childhood</slot>
         <title>abductee</title>
         <titleShort>abductee</titleShort>
-        <description>[PAWN_nameDef] once saw an unfamiliar light in the sky, and that is all [PAWN_pronoun] remembers clearly. The rest is foggy. [PAWN_possessive] mind was broken by the ordeal and never really healed. [PAWN_pronoun] still has weird flashbacks.</description>
+        <description>As a child, [PAWN_nameDef] saw a strange light in the sky. That is all [PAWN_pronoun] remembers clearly. The rest is foggy. [PAWN_possessive] mind was broken by the ordeal and never really healed, and [PAWN_pronoun] still suffers from weird flashbacks.</description>
         <skillGains>
             <Medicine>3</Medicine>
             <Animals>2</Animals>
@@ -37,7 +37,7 @@
         <bodyTypeFemale>Female</bodyTypeFemale>
         <title>saucer pilot</title>
         <titleShort>pilot</titleShort>
-        <description>[PAWN_nameDef] was an ace pilot of a glitterworld Trauma Team flying saucer. [PAWN_pronoun] excelled at daring rescues, enjoying the stress and the challenge. However, when [PAWN_nameDef] needed to be rescued [PAWN_objective]self, there was no contract and no one came. Disillusioned, [PAWN_pronoun] left a world where only the rich could afford to be rescued.</description>
+        <description>[PAWN_nameDef] was an ace pilot of a glitterworld Trauma Team flying saucer. [PAWN_pronoun] excelled at daring rescues. However, when [PAWN_pronoun] needed rescuing [PAWN_objective]self, there was no contract, and no one came.\n\nDisillusioned, [PAWN_pronoun] left a world where only the rich could afford to be saved.</description>
         <skillGains>
             <Medicine>5</Medicine>
             <Intellectual>6</Intellectual>
@@ -64,7 +64,7 @@
         <bodyTypeFemale>Female</bodyTypeFemale>
         <title>saucer mechanic</title>
         <titleShort>mechanic</titleShort>
-        <description>[PAWN_nameDef] was a flying saucer mechanic on an industrial-era world. [PAWN_pronoun] salvaged and retrofitted the flying saucers that an ill-fated invasion had left behind. A master at jury-rigging and figuring out unfamiliar technology, [PAWN_pronoun] helped build more of them with the tools and resources that were available.</description>
+        <description>[PAWN_nameDef] was a flying saucer mechanic on a midworld. [PAWN_pronoun] salvaged and retrofitted the flying saucer an ill-fated invasion had left behind. A master of jury-rigging and figuring out unfamiliar technology, [PAWN_pronoun] helped build new ones with the tools and resources that were at hand.</description>
         <skillGains>
             <Crafting>6</Crafting>
             <Intellectual>3</Intellectual>
@@ -91,7 +91,7 @@
         <bodyTypeFemale>Thin</bodyTypeFemale>
         <title>conspiracy theorist</title>
         <titleShort>theorist</titleShort>
-        <description>[PAWN_nameDef] had always been interested in urban legends and conspiracies. Eventually, [PAWN_pronoun] found like-minded people and joined a community over comms, sharing stories and secrets. [PAWN_nameDef] delved deep and alienated [PAWN_possessive] family and friends. In the end, [PAWN_pronoun] fell prey to a charlatan who saw the conspiracy community as a source of easy marks. With money, family and friends gone, [PAWN_pronoun] woke up and decided to start a new life elsewhere, taking any opportunity.</description>
+        <description>[PAWN_nameDef] was always drawn to urban legends and conspiracies. Over the comms, [PAWN_pronoun] found a community of like-minded knowledge seekers and believers and sank deep, alienating family and friends. A charlatan saw the group as easy marks, and [PAWN_nameDef] fell for the con.\n\nWith money, family and friends gone, [PAWN_nameDef] finally woke up and left to start over elsewhere, taking any opportunity.</description>
         <skillGains>
             <Intellectual>-4</Intellectual>
             <Social>-2</Social>

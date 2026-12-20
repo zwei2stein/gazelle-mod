@@ -61,7 +61,7 @@
     <SitePartDef>
         <defName>PR_Gazelle_CrashedSaucer</defName>
         <label>crashed flying saucer</label>
-        <description>A flying saucer wreck. In good enough shape to attract someone who might want to take a chance at making it airworthy again.</description>
+        <description>A flying saucer wreck, still in good enough shape to tempt someone into taking a chance at making it airworthy again.</description>
         <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
         <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
         <gravShipsCanLandOn>true</gravShipsCanLandOn>
@@ -132,7 +132,7 @@
 
     <SitePartDef ParentName="PR_Gazelle_SaucerGuardsPartBase">
         <defName>PR_Gazelle_CrashedSaucerGuards</defName>
-        <description>A hostile crew trying to get the crashed flying saucer airworthy again.</description>
+        <description>A hostile crew is trying to get the crashed flying saucer airworthy again.</description>
         <tags>
             <li>PR_Gazelle_CrashedSaucerGuards</li>
         </tags>
@@ -152,7 +152,7 @@
     <SitePartDef>
         <defName>PR_Gazelle_DownedGazelle</defName>
         <label>crashed flying saucer</label>
-        <description>A flying saucer wreck. In good enough shape to attract someone who might want to take a chance at making it airworthy again.</description>
+        <description>A flying saucer wreck, still in good enough shape to tempt someone into taking a chance at making it airworthy again.</description>
         <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
         <expandingIconTexture>Things/Building/PR/Gazelle/Gazelle_Shuttle_Icon</expandingIconTexture>
         <gravShipsCanLandOn>true</gravShipsCanLandOn>
@@ -240,7 +240,7 @@
 
     <SitePartDef ParentName="PR_Gazelle_SaucerGuardsPartBase">
         <defName>PR_Gazelle_DownedGazelleGuards</defName>
-        <description>A hostile crew trying to get the crashed flying saucer airworthy again.</description>
+        <description>A hostile crew is trying to get the crashed flying saucer airworthy again.</description>
         <tags>
             <li>PR_Gazelle_DownedGazelleGuards</li>
         </tags>

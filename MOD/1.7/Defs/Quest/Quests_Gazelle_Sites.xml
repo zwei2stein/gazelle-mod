@@ -167,11 +167,12 @@
                 <li>questName->[crashed] [saucer]</li>
                 <li>questName->The [crashed] [saucer]</li>
                 <li>questName->The [saucer] has landed!</li>
-                <li>questName->It [crashed]! [saucer] is here!</li>
+                <li>questName->It [crashed]! The [saucer] is here!</li>
 
                 <li>crashed->Crashed</li>
                 <li>crashed->Downed</li>
                 <li>crashed->Descended</li>
+                <li>crashed->Fallen</li>
                 <li>crashed->Wrecked</li>
                 <li>crashed->Landed</li>
                 <li>crashed->Grounded</li>
@@ -187,7 +188,7 @@
         </questNameRules>
         <questDescriptionRules>
             <rulesStrings>
-                <li>questDescription->[discoveryMethod] the location of a crashed or landed flying saucer. Unlike most such wrecks, it was never fully stripped.\n\nIt seems that [allSitePartsDescriptionsExceptFirst]</li>
+                <li>questDescription->[discoveryMethod] the location of a crashed or landed flying saucer. Unlike most such wrecks, it was never fully stripped.\n\n[allSitePartsDescriptionsExceptFirst]</li>
             </rulesStrings>
         </questDescriptionRules>
         <questContentRules>
@@ -201,7 +202,7 @@
                 <li>subject->crashed saucers</li>
                 <li>subject->vessels</li>
                 <li>subject->spacecraft</li>
-                <li>subject->UFO</li>
+                <li>subject->UFOs</li>
 
                 <li>questMapFeature->drawing of a flying saucer</li>
                 <li>questMapFeature->crash site</li>
