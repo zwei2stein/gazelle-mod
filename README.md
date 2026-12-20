@@ -1,13 +1,13 @@
 
 # Gazelle, a flying saucer shuttle
 
-![](/Mod/About/Preview.png)
+![](/MOD/About/Preview.png)
 
 Steam workshop link: <https://steamcommunity.com/sharedfiles/filedetails/?id=3788526289>
 
 ## Quick about
 
-![](/Mod/About/ModIcon.png)
+![](/MOD/About/ModIcon.png)
 
 ### Infographic
 
