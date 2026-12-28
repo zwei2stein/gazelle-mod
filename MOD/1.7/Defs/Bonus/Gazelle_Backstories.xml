@@ -52,9 +52,16 @@
         <forcedTraits>
             <Nerves>2</Nerves>
         </forcedTraits>
-        <possessions>
-            <PilotAssistant>1</PilotAssistant>
-        </possessions>
+        <modExtensions>
+            <li Class="BackstoryDefExtensions.BackstoryHediffExtension" MayRequire="zwei2stein.BackstoryDefExtensions">
+                <hediffs>
+                    <li>
+                        <def>PilotAssistant</def>
+                        <part>Brain</part>
+                    </li>
+                </hediffs>
+            </li>
+        </modExtensions>
     </BackstoryDef>
 
     <BackstoryDef>
